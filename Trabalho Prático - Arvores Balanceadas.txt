@@ -1,0 +1,74 @@
+O trabalho poderá ser realizado em grupos de até 3 integrantes.
+
+Valor: 20 pontos
+Prazo: 2 semanas após disponibilização.
+
+Você foi contratado(a) pela Google para colaborar em um módulo interno de uma nova ferramenta de busca da empresa, ainda em fase beta.
+
+No primeiro projeto (Trab. 1 — Unidade 2), sua equipe desenvolveu uma solução baseada em Árvores de Busca Binária (BST) para armazenar pontuações de relevância de páginas indexadas. A estrutura permitia organizar os dados e realizar buscas de maneira eficiente nos testes iniciais.
+
+Entretanto, com o crescimento do sistema e o aumento do número de páginas indexadas em tempo real, foram identificados problemas de desempenho decorrentes do desbalanceamento da árvore em determinados cenários.
+
+Agora, você recebeu uma nova missão: investigar estruturas mais eficientes para manter o desempenho das operações mesmo sob grandes volumes de dados.
+
+Para resolver esse problema, você decidiu testar duas novas soluções baseadas em árvores balanceadas:
+
+Árvore AVL;
+Árvore Rubro-Negra.
+Seu objetivo será analisar o comportamento dessas estruturas durante operações de inserção, remoção e busca, observando como o balanceamento automático influencia diretamente o desempenho do sistema.
+
+Ao longo do desenvolvimento, sua equipe deverá registrar as decisões técnicas adotadas, os testes realizados e os resultados observados.
+
+Ao final do projeto, você deverá preparar um material no formato de tech briefing (semelhante às apresentações técnicas utilizadas em reuniões internas) para apresentar a solução proposta à equipe de engenharia.
+
+A apresentação deverá ser desenvolvida utilizando ferramentas de criação de slides, como Google Slides, Microsoft PowerPoint ou similares.
+
+A entrega deverá conter apenas o arquivo PDF da apresentação.
+
+A apresentação deverá mostrar
+Como cada árvore funciona;
+Quais rotações e ajustes foram necessários;
+Diferenças entre AVL e Rubro-Negra;
+Vantagens e desvantagens de cada abordagem;
+Resultados obtidos durante os testes realizados;
+Principais desafios encontrados pela equipe durante a implementação;
+Demonstrações visuais do funcionamento das árvores durante inserções e remoções;
+A recomendação final da equipe sobre qual estrutura seria mais adequada para uso na ferramenta de busca em fase beta, com justificativa baseada nos resultados observados.
+Funcionalidades obrigatórias
+O sistema deve permitir que o usuário escolha, no momento da execução, qual tipo de árvore deseja utilizar:
+
+Árvore AVL;
+Árvore Rubro-Negra.
+Em ambos os casos, o programa deve implementar, no mínimo:
+
+Inserção de elementos;
+Remoção de elementos;
+Busca de elementos;
+Impressão ou visualização da estrutura da árvore.
+Visualização da árvore (recomendado)
+A equipe é incentivada a implementar uma visualização gráfica das árvores para auxiliar na análise e apresentação dos resultados.
+
+Sugestões:
+
+ASCII Art no terminal;
+Graphviz;
+Interface gráfica simples;
+Animações das rotações e balanceamentos.
+Repositório GitHub
+O projeto deverá possuir um repositório no GitHub contendo:
+
+Código-fonte completo e funcional;
+Arquivo README.md documentado;
+Instruções de compilação e execução;
+dependências necessárias;
+Exemplos de uso;
+Descrição das operações implementadas.
+O link do repositório deverá constar na apresentação em PDF.
+
+
+Entrega
+Apenas um integrante do grupo deverá realizar a entrega contendo:
+
+PDF da apresentação (tech briefing);
+Link do repositório GitHub.
+No momento da submissão no SIGAA, o aluno responsável pela entrega deverá informar, no campo de observações/comentários, os nomes completos de todos os integrantes da equipe.
