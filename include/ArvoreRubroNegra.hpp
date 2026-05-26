@@ -41,7 +41,7 @@ private:
          * @brief Construtor do Nodo.
          * @param c Chave a ser armazenada. A cor inicial padrão é VERMELHA.
          */
-        Nodo(int c) : chave(c), cor(VERMELHA), esquerda(nullptr), direita(nullptr), pai(nullptr) {}
+        Nodo(int c) : chave(c), cor(Cor::VERMELHA), esquerda(nullptr), direita(nullptr), pai(nullptr) {}
     };
 
     Nodo* raiz;

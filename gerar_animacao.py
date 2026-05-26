@@ -5,9 +5,76 @@ Requer a instalação do Graphviz e da biblioteca imageio.
 
 import os
 import glob
+import sys
 import imageio.v2 as imageio
 import graphviz
+import numpy as np
+from PIL import Image
 from graphviz.backend.execute import ExecutableNotFound
+
+def configurar_graphviz():
+    """
+    Tenta encontrar o executável do Graphviz e adiciona ao PATH se necessário.
+    Suporta instalações padrão do Graphviz no Windows.
+    """
+    if sys.platform.startswith('win'):
+        # Caminhos comuns onde o Graphviz é instalado no Windows
+        paths_candidatos = [
+            r"C:\Program Files\Graphviz\bin",
+            r"C:\Program Files (x86)\Graphviz\bin",
+            os.path.expanduser(r"~\AppData\Local\Graphviz\bin"),
+        ]
+        
+        for caminho in paths_candidatos:
+            if os.path.exists(caminho):
+                os.environ['PATH'] = caminho + os.pathsep + os.environ.get('PATH', '')
+                graphviz.backend.GRAPHVIZ_DOT = os.path.join(caminho, 'dot.exe')
+                print(f"✓ Graphviz encontrado em: {caminho}")
+                return True
+        
+        print("⚠ Graphviz não encontrado em locais padrão do Windows.")
+        print("  Procurando pelo PATH do sistema...")
+    
+    return False
+
+def normalizar_imagens(lista_png):
+    """
+    Redimensiona todas as imagens para um tamanho comum com padding branco.
+    Evita o erro 'all input arrays must have the same shape' ao criar GIF.
+    
+    Args:
+        lista_png (list): Lista com caminhos das imagens PNG.
+    
+    Returns:
+        list: Lista de arrays numpy normalizados.
+    """
+    if not lista_png:
+        return []
+    
+    # Encontra as dimensões máximas
+    max_width = 0
+    max_height = 0
+    imagens = []
+    
+    for png in lista_png:
+        img = Image.open(png)
+        imagens.append(img)
+        max_width = max(max_width, img.width)
+        max_height = max(max_height, img.height)
+    
+    # Redimensiona todas com padding branco
+    frames_normalizados = []
+    for img in imagens:
+        # Cria canvas branco
+        canvas = Image.new('RGB', (max_width, max_height), color='white')
+        # Calcula posição para centralizar
+        offset_x = (max_width - img.width) // 2
+        offset_y = (max_height - img.height) // 2
+        # Cola a imagem centralizada
+        canvas.paste(img, (offset_x, offset_y))
+        frames_normalizados.append(np.array(canvas))
+    
+    return frames_normalizados
 
 def compilar_frames_para_gif(prefixo, nome_saida_gif):
     """
@@ -48,10 +115,8 @@ def compilar_frames_para_gif(prefixo, nome_saida_gif):
             print(f"Renderizado: {png_filename}")
 
         # Juntar os PNGs no GIF
-        frames = []
-        for png in imagens_png:
-            frames.append(imageio.imread(png))
-            
+        frames = normalizar_imagens(imagens_png)
+        
         caminho_gif = f"resultados/{nome_saida_gif}"
         imageio.mimsave(caminho_gif, frames, duration=1000, loop=0)
         
@@ -76,6 +141,9 @@ def criar_animacoes():
     Verifica a existência da pasta de resultados e invoca a compilação
     dos GIFs tanto para os frames da AVL quanto para os da Rubro-Negra.
     """
+    # Configura Graphviz antes de começar
+    configurar_graphviz()
+    
     # Assegura que a pasta resultados existe
     if not os.path.exists('resultados'):
         os.makedirs('resultados')

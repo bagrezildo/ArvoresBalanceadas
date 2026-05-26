@@ -4,7 +4,9 @@
 ### C++ ###
 # Prerequisites
 *.d
-
+.venv
+bin
+build
 # Compiled Object files
 *.slo
 *.lo
