@@ -1,3 +1,12 @@
+/**
+ * @file ArvoreAVL.cpp
+ * @brief Implementação dos métodos da classe ArvoreAVL.
+ * 
+ * Contém a lógica de balanceamento (rotações), inserção, busca e remoção 
+ * específica de uma Árvore AVL, garantindo que o fator de balanceamento 
+ * permaneça dentro dos limites permitidos.
+ */
+
 #include "ArvoreAVL.hpp"
 #include <algorithm>
 #include <string>

@@ -1,10 +1,19 @@
+/**
+ * @file ArvoreRubroNegra.cpp
+ * @brief Implementação dos métodos da classe ArvoreRubroNegra.
+ * 
+ * Contém a lógica das rotações e do repintado (recoloring) dos nós 
+ * para garantir as propriedades estruturais da Árvore Rubro-Negra após 
+ * cada operação de inserção ou remoção.
+ */
+
 #include "ArvoreRubroNegra.hpp"
 #include <string>
 #include <sstream>
 
 ArvoreRubroNegra::ArvoreRubroNegra() {
     TNULL = new Nodo(0);
-    TNULL->cor = PRETA;
+    TNULL->cor = Cor::PRETA;
     TNULL->esquerda = nullptr;
     TNULL->direita = nullptr;
     raiz = TNULL;
@@ -66,7 +75,7 @@ void ArvoreRubroNegra::inserir(int chave) {
     nodo->pai = nullptr;
     nodo->esquerda = TNULL;
     nodo->direita = TNULL;
-    nodo->cor = VERMELHA;
+    nodo->cor = Cor::VERMELHA;
 
     Nodo* y = nullptr;
     Nodo* x = this->raiz;
@@ -94,7 +103,7 @@ void ArvoreRubroNegra::inserir(int chave) {
     }
 
     if (nodo->pai == nullptr) {
-        nodo->cor = PRETA;
+        nodo->cor = Cor::PRETA;
         return;
     }
 
@@ -107,43 +116,43 @@ void ArvoreRubroNegra::inserir(int chave) {
 
 void ArvoreRubroNegra::corrigirInsercao(Nodo* k) {
     Nodo* u;
-    while (k->pai->cor == VERMELHA) {
+    while (k->pai->cor == Cor::VERMELHA) {
         if (k->pai == k->pai->pai->direita) {
             u = k->pai->pai->esquerda;
-            if (u->cor == VERMELHA) {
-                u->cor = PRETA;
-                k->pai->cor = PRETA;
-                k->pai->pai->cor = VERMELHA;
+            if (u->cor == Cor::VERMELHA) {
+                u->cor = Cor::PRETA;
+                k->pai->cor = Cor::PRETA;
+                k->pai->pai->cor = Cor::VERMELHA;
                 k = k->pai->pai;
             } else {
                 if (k == k->pai->esquerda) {
                     k = k->pai;
                     rotacaoDireita(k);
                 }
-                k->pai->cor = PRETA;
-                k->pai->pai->cor = VERMELHA;
+                k->pai->cor = Cor::PRETA;
+                k->pai->pai->cor = Cor::VERMELHA;
                 rotacaoEsquerda(k->pai->pai);
             }
         } else {
             u = k->pai->pai->direita;
-            if (u->cor == VERMELHA) {
-                u->cor = PRETA;
-                k->pai->cor = PRETA;
-                k->pai->pai->cor = VERMELHA;
+            if (u->cor == Cor::VERMELHA) {
+                u->cor = Cor::PRETA;
+                k->pai->cor = Cor::PRETA;
+                k->pai->pai->cor = Cor::VERMELHA;
                 k = k->pai->pai;
             } else {
                 if (k == k->pai->direita) {
                     k = k->pai;
                     rotacaoEsquerda(k);
                 }
-                k->pai->cor = PRETA;
-                k->pai->pai->cor = VERMELHA;
+                k->pai->cor = Cor::PRETA;
+                k->pai->pai->cor = Cor::VERMELHA;
                 rotacaoDireita(k->pai->pai);
             }
         }
         if (k == raiz) break;
     }
-    raiz->cor = PRETA;
+    raiz->cor = Cor::PRETA;
 }
 
 ArvoreRubroNegra::Nodo* ArvoreRubroNegra::encontrarMinimo(Nodo* nodo) {
@@ -210,65 +219,65 @@ void ArvoreRubroNegra::remover(int chave) {
     }
     delete z;
 
-    if (corOriginalY == PRETA) {
+    if (corOriginalY == Cor::PRETA) {
         corrigirRemocao(x);
     }
 }
 
 void ArvoreRubroNegra::corrigirRemocao(Nodo* x) {
     Nodo* w;
-    while (x != raiz && x->cor == PRETA) {
+    while (x != raiz && x->cor == Cor::PRETA) {
         if (x == x->pai->esquerda) {
             w = x->pai->direita;
-            if (w->cor == VERMELHA) {
-                w->cor = PRETA;
-                x->pai->cor = VERMELHA;
+            if (w->cor == Cor::VERMELHA) {
+                w->cor = Cor::PRETA;
+                x->pai->cor = Cor::VERMELHA;
                 rotacaoEsquerda(x->pai);
                 w = x->pai->direita;
             }
-            if (w->esquerda->cor == PRETA && w->direita->cor == PRETA) {
-                w->cor = VERMELHA;
+            if (w->esquerda->cor == Cor::PRETA && w->direita->cor == Cor::PRETA) {
+                w->cor = Cor::VERMELHA;
                 x = x->pai;
             } else {
-                if (w->direita->cor == PRETA) {
-                    w->esquerda->cor = PRETA;
-                    w->cor = VERMELHA;
+                if (w->direita->cor == Cor::PRETA) {
+                    w->esquerda->cor = Cor::PRETA;
+                    w->cor = Cor::VERMELHA;
                     rotacaoDireita(w);
                     w = x->pai->direita;
                 }
                 w->cor = x->pai->cor;
-                x->pai->cor = PRETA;
-                w->direita->cor = PRETA;
+                x->pai->cor = Cor::PRETA;
+                w->direita->cor = Cor::PRETA;
                 rotacaoEsquerda(x->pai);
                 x = raiz;
             }
         } else {
             w = x->pai->esquerda;
-            if (w->cor == VERMELHA) {
-                w->cor = PRETA;
-                x->pai->cor = VERMELHA;
+            if (w->cor == Cor::VERMELHA) {
+                w->cor = Cor::PRETA;
+                x->pai->cor = Cor::VERMELHA;
                 rotacaoDireita(x->pai);
                 w = x->pai->esquerda;
             }
-            if (w->direita->cor == PRETA && w->esquerda->cor == PRETA) {
-                w->cor = VERMELHA;
+            if (w->direita->cor == Cor::PRETA && w->esquerda->cor == Cor::PRETA) {
+                w->cor = Cor::VERMELHA;
                 x = x->pai;
             } else {
-                if (w->esquerda->cor == PRETA) {
-                    w->direita->cor = PRETA;
-                    w->cor = VERMELHA;
+                if (w->esquerda->cor == Cor::PRETA) {
+                    w->direita->cor = Cor::PRETA;
+                    w->cor = Cor::VERMELHA;
                     rotacaoEsquerda(w);
                     w = x->pai->esquerda;
                 }
                 w->cor = x->pai->cor;
-                x->pai->cor = PRETA;
-                w->esquerda->cor = PRETA;
+                x->pai->cor = Cor::PRETA;
+                w->esquerda->cor = Cor::PRETA;
                 rotacaoDireita(x->pai);
                 x = raiz;
             }
         }
     }
-    x->cor = PRETA;
+    x->cor = Cor::PRETA;
 }
 
 bool ArvoreRubroNegra::buscar(int chave) const {
@@ -312,7 +321,7 @@ std::string ArvoreRubroNegra::buscar_com_caminho(int chave) const {
 void ArvoreRubroNegra::gerarDotRecursivo(Nodo* nodo, std::ofstream& out) const {
     if (nodo != TNULL) {
         out << "    " << nodo->chave << " [style=filled, fontcolor=white, ";
-        if (nodo->cor == VERMELHA) {
+        if (nodo->cor == Cor::VERMELHA) {
             out << "fillcolor=red];\n";
         } else {
             out << "fillcolor=black];\n";

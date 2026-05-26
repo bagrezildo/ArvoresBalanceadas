@@ -1,3 +1,11 @@
+/**
+ * @file Printer.cpp
+ * @brief Implementação das funções auxiliares de interface e exportação de CSV.
+ * 
+ * Centraliza as impressões formatadas para o terminal e a manipulação 
+ * de arquivos para os resultados do benchmark.
+ */
+
 #include "Printer.hpp"
 #include <iostream>
 #include <fstream>
@@ -5,20 +13,19 @@
 namespace Printer {
 
     void header() {
-        std::cout << "=================================================" << std::endl;
-        std::cout << " Beta Search Engine - Avaliacao de Arvores" << std::endl;
+        std::cout << "=================================================\n";
+        std::cout << " Beta Search Engine - Avaliacao de Arvores\n";
         std::cout << "=================================================" << std::endl;
     }
 
     void helper() {
-        std::cout << "\nComo rodar o Menu Principal: ./bin/benchmark_arvores" << std::endl;
-        std::cout << "Como rodar o Benchmark customizado: ./bin/benchmark_arvores <N1> <N2> ..." << std::endl;
-        std::cout << "Modo Visualizador Expresso: ./bin/benchmark_arvores --insert 50 30 70 20 40 60 80" << std::endl;
-        std::cout << "  -> Este modo insere os valores dados e gera instantaneamente ficheiros .dot para visualizacao." << std::endl;
-        std::cout << "\nComandos uteis via Makefile:" << std::endl;
-        std::cout << "  make all   : Compila o projeto e gera o executavel em bin/" << std::endl;
+        std::cout << "\nComo rodar o Menu Principal: ./bin/benchmark_arvores\n";
+        std::cout << "Como rodar o Benchmark customizado: ./bin/benchmark_arvores <N1> <N2> ...\n";
+        std::cout << "Modo Visualizador Expresso: ./bin/benchmark_arvores --insert 50 30 70 20 40 60 80\n";
+        std::cout << "  -> Este modo insere os valores dados e gera instantaneamente ficheiros .dot para visualizacao.\n";
+        std::cout << "\nComandos uteis via Makefile:\n";
+        std::cout << "  make all   : Compila o projeto e gera o executavel em bin/\n";
         std::cout << "  make test  : Roda o executavel com uma carga de testes massiva" << std::endl;
-        std::cout << "\n";
     }
 
     void ExportarParaCSV(const std::vector<Resultado>& resultados, const std::string& filename) {

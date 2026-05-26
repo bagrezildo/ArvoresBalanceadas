@@ -1,22 +1,55 @@
 #ifndef ARVORE_BALANCEADA_HPP
 #define ARVORE_BALANCEADA_HPP
 
+/**
+ * @file ArvoreBalanceada.hpp
+ * @brief Interface base para árvores balanceadas.
+ * 
+ * Este arquivo contém a definição da classe abstrata ArvoreBalanceada, 
+ * que padroniza as operações básicas (inserção, remoção, busca e exportação) 
+ * para diferentes implementações de árvores balanceadas.
+ */
+
 #include <string>
 
-// Interface pura para permitir polimorfismo nos testes de benchmark
+/**
+ * @class ArvoreBalanceada
+ * @brief Interface pura para permitir polimorfismo nos testes de benchmark e modos de execução.
+ */
 class ArvoreBalanceada {
 public:
     virtual ~ArvoreBalanceada() = default;
     
-    // Operações base
+    /**
+     * @brief Insere uma nova chave na árvore.
+     * @param chave Valor inteiro a ser inserido.
+     */
     virtual void inserir(int chave) = 0;
+
+    /**
+     * @brief Remove uma chave da árvore, se ela existir.
+     * @param chave Valor inteiro a ser removido.
+     */
     virtual void remover(int chave) = 0;
+
+    /**
+     * @brief Busca uma chave na árvore.
+     * @param chave Valor inteiro a ser buscado.
+     * @return true se a chave foi encontrada, false caso contrário.
+     */
     virtual bool buscar(int chave) const = 0;
     
-    // Método para recuperar o caminho percorrido até ao nó (Complexidade O(log n))
+    /**
+     * @brief Busca uma chave e retorna o caminho percorrido (Complexidade O(log n)).
+     * @param chave Valor inteiro a ser buscado.
+     * @return std::string contendo a representação em texto do caminho percorrido.
+     */
     virtual std::string buscar_com_caminho(int chave) const = 0;
     
-    // Método para exportar a árvore para o formato Graphviz (.dot)
+    /**
+     * @brief Exporta a estrutura atual da árvore para um arquivo no formato Graphviz (.dot).
+     * @param filename Nome do arquivo de saída.
+     */
     virtual void exportar_para_dot(const std::string& filename) const = 0;
 };
 

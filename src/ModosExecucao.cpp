@@ -1,3 +1,11 @@
+/**
+ * @file ModosExecucao.cpp
+ * @brief Implementação dos modos de execução do programa (Interativo, Benchmark, Expresso).
+ * 
+ * Define a lógica de interação com o usuário, a orquestração dos testes estatísticos 
+ * e a integração com a exportação de dados visuais e relatórios.
+ */
+
 #include "ModosExecucao.hpp"
 #include <iostream>
 #include <vector>
@@ -115,7 +123,7 @@ namespace ModosExecucao {
 
             int escolhaOperacao = 0;
             while (true) {
-                cout << "\n=== Menu: Arvore " << nomeArvore << " ===" << endl;
+                cout << "\n=== Menu: Arvore " << nomeArvore << " ===\n";
                 cout << "[1] Inserir Valor\n";
                 cout << "[2] Remover Valor\n";
                 cout << "[3] Buscar Valor (Com Caminho)\n";
@@ -191,7 +199,7 @@ namespace ModosExecucao {
         for (int N : tamanhos) {
             if (N <= 0) continue;
 
-            cout << "Executando Benchmark Rigoroso para N = " << N << " (Repeticoes: " << num_repeticoes << ")..." << endl;
+            cout << "Executando Benchmark Rigoroso para N = " << N << " (Repeticoes: " << num_repeticoes << ")...\n";
 
             vector<int> dados(N);
             random_device rd;
@@ -231,7 +239,7 @@ namespace ModosExecucao {
         avl->exportar_para_dot("resultados/avl_express_final.dot");
         rb->exportar_para_dot("resultados/rb_express_final.dot");
 
-        cout << "=== Modo Visualizador Expresso Executado ===" << endl;
+        cout << "=== Modo Visualizador Expresso Executado ===\n";
         cout << "Valores inseridos: ";
         for (int val : valores) {
             cout << val << " ";
@@ -243,10 +251,10 @@ namespace ModosExecucao {
         int escolha = 0;
         while (true) {
             Printer::header();
-            cout << "\n=== MENU PRINCIPAL ===" << endl;
-            cout << "[1] Modo Interativo (Testar Estruturas)" << endl;
-            cout << "[2] Modo Benchmark (Bateria de Testes Padrao)" << endl;
-            cout << "[0] Sair" << endl;
+            cout << "\n=== MENU PRINCIPAL ===\n";
+            cout << "[1] Modo Interativo (Testar Estruturas)\n";
+            cout << "[2] Modo Benchmark (Bateria de Testes Padrao)\n";
+            cout << "[0] Sair\n";
             cout << "Opcao: ";
 
             if (!(cin >> escolha)) {

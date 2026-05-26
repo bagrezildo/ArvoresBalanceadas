@@ -1,0 +1,23 @@
+# Configurações Essenciais do Doxygen para o Projeto
+
+PROJECT_NAME           = "Árvores Balanceadas"
+PROJECT_BRIEF          = "Comparativo de Desempenho entre Árvore AVL e Árvore Rubro-Negra"
+
+OUTPUT_LANGUAGE        = Portuguese-Brazilian
+
+# Onde procurar pelos arquivos de código com documentação
+INPUT                  = include/ src/ README.md
+USE_MDFILE_AS_MAINPAGE = README.md
+
+# Procurar pastas recursivamente
+RECURSIVE              = YES
+
+# Otimizações
+OPTIMIZE_OUTPUT_FOR_C  = YES
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+
+# Geração de saídas
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HTML_OUTPUT            = html/

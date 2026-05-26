@@ -1,3 +1,11 @@
+/**
+ * @file main.cpp
+ * @brief Ponto de entrada (Entry point) da aplicação de testes de Árvores Balanceadas.
+ * 
+ * Realiza o parseamento (análise) dos argumentos de linha de comando para 
+ * direcionar o usuário ao modo de execução correto.
+ */
+
 #include <iostream>
 #include <vector>
 #include <string>

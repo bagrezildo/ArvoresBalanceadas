@@ -1,3 +1,8 @@
+"""
+Módulo para gerar animações em GIF a partir de arquivos .dot gerados pela aplicação em C++.
+Requer a instalação do Graphviz e da biblioteca imageio.
+"""
+
 import os
 import glob
 import imageio.v2 as imageio
@@ -5,6 +10,14 @@ import graphviz
 from graphviz.backend.execute import ExecutableNotFound
 
 def compilar_frames_para_gif(prefixo, nome_saida_gif):
+    """
+    Localiza os arquivos .dot com o prefixo informado, converte-os para .png
+    utilizando o Graphviz, e então cria um arquivo .gif animado com as imagens resultantes.
+
+    Args:
+        prefixo (str): O prefixo dos arquivos gerados pelo C++ (ex: 'avl' ou 'rb').
+        nome_saida_gif (str): O nome do arquivo final do GIF a ser salvo na pasta resultados.
+    """
     print(f"\n--- Processando animacao para: {prefixo} ---")
     arquivos_dot = glob.glob(f"resultados/frame_{prefixo}_*.dot")
     
@@ -59,6 +72,10 @@ def compilar_frames_para_gif(prefixo, nome_saida_gif):
         return
 
 def criar_animacoes():
+    """
+    Verifica a existência da pasta de resultados e invoca a compilação
+    dos GIFs tanto para os frames da AVL quanto para os da Rubro-Negra.
+    """
     # Assegura que a pasta resultados existe
     if not os.path.exists('resultados'):
         os.makedirs('resultados')

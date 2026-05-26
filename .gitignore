@@ -120,5 +120,11 @@ cover/
 # PEP 582; used by e.g. github.com/David-OConnor/pyflow
 __pypackages__/
 
-
 # End of https://www.toptal.com/developers/gitignore/api/cmake,c++,pythonvanilla
+
+# Artefatos gerados (Resultados e Grafos)
+resultados/
+*.csv
+*.png
+*.gif
+*.dot

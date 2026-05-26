@@ -1,8 +1,19 @@
+"""
+Módulo responsável por ler os resultados estatísticos gerados pelo C++ e plotar
+gráficos comparativos de desempenho entre a Árvore AVL e a Árvore Rubro-Negra.
+Requer pandas e matplotlib.
+"""
+
 import pandas as pd
 import matplotlib.pyplot as plt
 import os
 
 def plotar_graficos():
+    """
+    Lê o arquivo 'resultados_arvores.csv', processa os dados de tempo e desvio padrão
+    de nanosegundos para milissegundos, e plota gráficos de Inserção, Busca e Remoção.
+    Os gráficos são salvos como imagens .png na pasta 'resultados/'.
+    """
     arquivo_csv = 'resultados/resultados_arvores.csv'
     try:
         df = pd.read_csv(arquivo_csv)
