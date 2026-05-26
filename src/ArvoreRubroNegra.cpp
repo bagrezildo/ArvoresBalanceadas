@@ -12,7 +12,7 @@
 #include <sstream>
 
 ArvoreRubroNegra::ArvoreRubroNegra() {
-    TNULL = new Nodo(0);
+    TNULL = new Nodo(0, 0.0f);
     TNULL->cor = Cor::PRETA;
     TNULL->esquerda = nullptr;
     TNULL->direita = nullptr;
@@ -70,8 +70,8 @@ void ArvoreRubroNegra::rotacaoDireita(Nodo* x) {
     x->pai = y;
 }
 
-void ArvoreRubroNegra::inserir(int chave) {
-    Nodo* nodo = new Nodo(chave);
+void ArvoreRubroNegra::inserir(int id_pagina, float relevancia) {
+    Nodo* nodo = new Nodo(id_pagina, relevancia);
     nodo->pai = nullptr;
     nodo->esquerda = TNULL;
     nodo->direita = TNULL;
@@ -82,9 +82,9 @@ void ArvoreRubroNegra::inserir(int chave) {
 
     while (x != TNULL) {
         y = x;
-        if (nodo->chave < x->chave) {
+        if (nodo->dado.id_pagina < x->dado.id_pagina) {
             x = x->esquerda;
-        } else if (nodo->chave > x->chave) {
+        } else if (nodo->dado.id_pagina > x->dado.id_pagina) {
             x = x->direita;
         } else {
             // Ignora chaves duplicadas
@@ -96,7 +96,7 @@ void ArvoreRubroNegra::inserir(int chave) {
     nodo->pai = y;
     if (y == nullptr) {
         raiz = nodo;
-    } else if (nodo->chave < y->chave) {
+    } else if (nodo->dado.id_pagina < y->dado.id_pagina) {
         y->esquerda = nodo;
     } else {
         y->direita = nodo;
@@ -178,11 +178,11 @@ void ArvoreRubroNegra::remover(int chave) {
     Nodo* node = raiz;
 
     while (node != TNULL) {
-        if (node->chave == chave) {
+        if (node->dado.id_pagina == chave) {
             z = node;
             break;
         }
-        if (chave <= node->chave) {
+        if (chave <= node->dado.id_pagina) {
             node = node->esquerda;
         } else {
             node = node->direita;
@@ -283,9 +283,9 @@ void ArvoreRubroNegra::corrigirRemocao(Nodo* x) {
 bool ArvoreRubroNegra::buscar(int chave) const {
     Nodo* node = raiz;
     while (node != TNULL) {
-        if (node->chave == chave) {
+        if (node->dado.id_pagina == chave) {
             return true;
-        } else if (chave < node->chave) {
+        } else if (chave < node->dado.id_pagina) {
             node = node->esquerda;
         } else {
             node = node->direita;
@@ -301,12 +301,12 @@ std::string ArvoreRubroNegra::buscar_com_caminho(int chave) const {
     
     while (atual != TNULL) {
         if (!primeiro) oss << " -> ";
-        oss << atual->chave;
+        oss << atual->dado.id_pagina;
         primeiro = false;
         
-        if (atual->chave == chave) {
+        if (atual->dado.id_pagina == chave) {
             return oss.str();
-        } else if (chave < atual->chave) {
+        } else if (chave < atual->dado.id_pagina) {
             atual = atual->esquerda;
         } else {
             atual = atual->direita;
@@ -320,7 +320,8 @@ std::string ArvoreRubroNegra::buscar_com_caminho(int chave) const {
 
 void ArvoreRubroNegra::gerarDotRecursivo(Nodo* nodo, std::ofstream& out) const {
     if (nodo != TNULL) {
-        out << "    " << nodo->chave << " [style=filled, fontcolor=white, ";
+        out << "    " << nodo->dado.id_pagina << " [label=\"ID: " << nodo->dado.id_pagina 
+            << "\\nRel: " << nodo->dado.relevancia << "\", style=filled, fontcolor=white, ";
         if (nodo->cor == Cor::VERMELHA) {
             out << "fillcolor=red];\n";
         } else {
@@ -328,11 +329,11 @@ void ArvoreRubroNegra::gerarDotRecursivo(Nodo* nodo, std::ofstream& out) const {
         }
 
         if (nodo->esquerda != TNULL) {
-            out << "    " << nodo->chave << " -> " << nodo->esquerda->chave << ";\n";
+            out << "    " << nodo->dado.id_pagina << " -> " << nodo->esquerda->dado.id_pagina << ";\n";
             gerarDotRecursivo(nodo->esquerda, out);
         }
         if (nodo->direita != TNULL) {
-            out << "    " << nodo->chave << " -> " << nodo->direita->chave << ";\n";
+            out << "    " << nodo->dado.id_pagina << " -> " << nodo->direita->dado.id_pagina << ";\n";
             gerarDotRecursivo(nodo->direita, out);
         }
     }
@@ -346,7 +347,8 @@ void ArvoreRubroNegra::exportar_para_dot(const std::string& filename) const {
         if (raiz == TNULL) {
             out << "    vazia [label=\"Arvore Vazia\", shape=none];\n";
         } else if (raiz->esquerda == TNULL && raiz->direita == TNULL) {
-            out << "    " << raiz->chave << " [style=filled, fillcolor=black, fontcolor=white];\n";
+            out << "    " << raiz->dado.id_pagina << " [label=\"ID: " << raiz->dado.id_pagina 
+                << "\\nRel: " << raiz->dado.relevancia << "\", style=filled, fillcolor=black, fontcolor=white];\n";
         } else {
             gerarDotRecursivo(raiz, out);
         }

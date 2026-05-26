@@ -31,7 +31,7 @@ private:
      * @brief Estrutura interna que representa um nó da árvore Rubro-Negra.
      */
     struct Nodo {
-        int chave;       ///< Valor armazenado no nó.
+        DadoPagina dado; ///< Estrutura com ID e relevância.
         Cor cor;         ///< Cor do nó (VERMELHA ou PRETA).
         Nodo* esquerda;  ///< Ponteiro para o filho à esquerda.
         Nodo* direita;   ///< Ponteiro para o filho à direita.
@@ -39,9 +39,10 @@ private:
 
         /**
          * @brief Construtor do Nodo.
-         * @param c Chave a ser armazenada. A cor inicial padrão é VERMELHA.
+         * @param id ID da página a ser armazenada.
+         * @param rel Pontuação de relevância.
          */
-        Nodo(int c) : chave(c), cor(VERMELHA), esquerda(nullptr), direita(nullptr), pai(nullptr) {}
+        Nodo(int id, float rel) : dado{id, rel}, cor(Cor::VERMELHA), esquerda(nullptr), direita(nullptr), pai(nullptr) {}
     };
 
     Nodo* raiz;
@@ -111,7 +112,7 @@ public:
      */
     ~ArvoreRubroNegra() override;
 
-    void inserir(int chave) override;
+    void inserir(int id_pagina, float relevancia) override;
     void remover(int chave) override;
     bool buscar(int chave) const override;
     std::string buscar_com_caminho(int chave) const override;

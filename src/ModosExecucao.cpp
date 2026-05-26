@@ -33,7 +33,7 @@ namespace ModosExecucao {
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
 
-    static void executarBateriaTestes(const string& nome_arvore, function<shared_ptr<ArvoreBalanceada>()> construtor, const vector<int>& dados, const vector<int>& busca, const vector<int>& remocao, int N, int num_repeticoes, vector<Printer::Resultado>& resultados_out) {
+    static void executarBateriaTestes(const string& nome_arvore, function<shared_ptr<ArvoreBalanceada>()> construtor, const vector<int>& dados, const vector<float>& relevancias, const vector<int>& busca, const vector<int>& remocao, int N, int num_repeticoes, vector<Printer::Resultado>& resultados_out) {
         vector<long long> tempos_ins, tempos_bus, tempos_rem;
 
         for (int rep = 0; rep < num_repeticoes; ++rep) {
@@ -41,7 +41,7 @@ namespace ModosExecucao {
 
             // Inserção
             auto start = high_resolution_clock::now();
-            for (int val : dados) arvore->inserir(val);
+            for (size_t i = 0; i < dados.size(); ++i) arvore->inserir(dados[i], relevancias[i]);
             auto end = high_resolution_clock::now();
             tempos_ins.push_back(duration_cast<nanoseconds>(end - start).count());
 
@@ -147,17 +147,24 @@ namespace ModosExecucao {
                 int valor;
                 switch (escolhaOperacao) {
                     case 1:
-                        cout << "Valor a inserir: ";
+                        cout << "ID a inserir (int): ";
                         if (cin >> valor) {
-                            arvore->inserir(valor);
-                            cout << "-> Valor " << valor << " inserido com sucesso.\n";
+                            cout << "Relevancia (float): ";
+                            float rel;
+                            if (cin >> rel) {
+                                arvore->inserir(valor, rel);
+                                cout << "-> ID " << valor << " (Rel: " << rel << ") inserido com sucesso.\n";
+                            } else {
+                                cout << "Entrada invalida!\n";
+                                limparEntrada();
+                            }
                         } else {
                             cout << "Entrada invalida!\n";
                             limparEntrada();
                         }
                         break;
                     case 2:
-                        cout << "Valor a remover: ";
+                        cout << "ID a remover: ";
                         if (cin >> valor) {
                             arvore->remover(valor);
                             cout << "-> Valor " << valor << " removido (se existisse).\n";
@@ -202,19 +209,22 @@ namespace ModosExecucao {
             cout << "Executando Benchmark Rigoroso para N = " << N << " (Repeticoes: " << num_repeticoes << ")...\n";
 
             vector<int> dados(N);
+            vector<float> relevancias(N);
             random_device rd;
             mt19937 gen(rd());
             uniform_int_distribution<int> dist(1, N * 10);
+            uniform_real_distribution<float> dist_rel(0.0f, 100.0f);
             
             for (int i = 0; i < N; ++i) {
                 dados[i] = dist(gen);
+                relevancias[i] = dist_rel(gen);
             }
 
             vector<int> busca(dados.begin(), dados.begin() + N / 2);
             vector<int> remocao(dados.begin(), dados.begin() + N / 4);
 
-            executarBateriaTestes("AVL", [](){ return make_shared<ArvoreAVL>(); }, dados, busca, remocao, N, num_repeticoes, resultados);
-            executarBateriaTestes("Rubro-Negra", [](){ return make_shared<ArvoreRubroNegra>(); }, dados, busca, remocao, N, num_repeticoes, resultados);
+            executarBateriaTestes("AVL", [](){ return make_shared<ArvoreAVL>(); }, dados, relevancias, busca, remocao, N, num_repeticoes, resultados);
+            executarBateriaTestes("Rubro-Negra", [](){ return make_shared<ArvoreRubroNegra>(); }, dados, relevancias, busca, remocao, N, num_repeticoes, resultados);
         }
 
         Printer::ExportarParaCSV(resultados, "resultados/resultados_arvores.csv");
@@ -227,8 +237,8 @@ namespace ModosExecucao {
 
         int passo = 1;
         for (int val : valores) {
-            avl->inserir(val);
-            rb->inserir(val);
+            avl->inserir(val, 1.5f);
+            rb->inserir(val, 1.5f);
 
             // Gerar frame a cada passo
             avl->exportar_para_dot("resultados/frame_avl_" + to_string(passo) + ".dot");

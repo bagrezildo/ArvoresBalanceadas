@@ -77,18 +77,18 @@ ArvoreAVL::Nodo* ArvoreAVL::encontrarMinimo(Nodo* n) {
     return atual;
 }
 
-void ArvoreAVL::inserir(int chave) {
-    raiz = inserirRecursivo(raiz, chave);
+void ArvoreAVL::inserir(int id_pagina, float relevancia) {
+    raiz = inserirRecursivo(raiz, id_pagina, relevancia);
 }
 
-ArvoreAVL::Nodo* ArvoreAVL::inserirRecursivo(Nodo* nodo, int chave) {
+ArvoreAVL::Nodo* ArvoreAVL::inserirRecursivo(Nodo* nodo, int id_pagina, float relevancia) {
     if (nodo == nullptr)
-        return new Nodo(chave);
+        return new Nodo(id_pagina, relevancia);
 
-    if (chave < nodo->chave)
-        nodo->esquerda = inserirRecursivo(nodo->esquerda, chave);
-    else if (chave > nodo->chave)
-        nodo->direita = inserirRecursivo(nodo->direita, chave);
+    if (id_pagina < nodo->dado.id_pagina)
+        nodo->esquerda = inserirRecursivo(nodo->esquerda, id_pagina, relevancia);
+    else if (id_pagina > nodo->dado.id_pagina)
+        nodo->direita = inserirRecursivo(nodo->direita, id_pagina, relevancia);
     else
         return nodo; // Elementos repetidos ignorados
 
@@ -97,21 +97,21 @@ ArvoreAVL::Nodo* ArvoreAVL::inserirRecursivo(Nodo* nodo, int chave) {
     int balanceamento = obterFatorBalanceamento(nodo);
 
     // Caso Esquerda-Esquerda
-    if (balanceamento > 1 && chave < nodo->esquerda->chave)
+    if (balanceamento > 1 && id_pagina < nodo->esquerda->dado.id_pagina)
         return rotacaoDireita(nodo);
 
     // Caso Direita-Direita
-    if (balanceamento < -1 && chave > nodo->direita->chave)
+    if (balanceamento < -1 && id_pagina > nodo->direita->dado.id_pagina)
         return rotacaoEsquerda(nodo);
 
     // Caso Esquerda-Direita
-    if (balanceamento > 1 && chave > nodo->esquerda->chave) {
+    if (balanceamento > 1 && id_pagina > nodo->esquerda->dado.id_pagina) {
         nodo->esquerda = rotacaoEsquerda(nodo->esquerda);
         return rotacaoDireita(nodo);
     }
 
     // Caso Direita-Esquerda
-    if (balanceamento < -1 && chave < nodo->direita->chave) {
+    if (balanceamento < -1 && id_pagina < nodo->direita->dado.id_pagina) {
         nodo->direita = rotacaoDireita(nodo->direita);
         return rotacaoEsquerda(nodo);
     }
@@ -127,9 +127,9 @@ ArvoreAVL::Nodo* ArvoreAVL::removerRecursivo(Nodo* nodo, int chave) {
     if (nodo == nullptr)
         return nodo;
 
-    if (chave < nodo->chave)
+    if (chave < nodo->dado.id_pagina)
         nodo->esquerda = removerRecursivo(nodo->esquerda, chave);
-    else if (chave > nodo->chave)
+    else if (chave > nodo->dado.id_pagina)
         nodo->direita = removerRecursivo(nodo->direita, chave);
     else {
         if ((nodo->esquerda == nullptr) || (nodo->direita == nullptr)) {
@@ -142,8 +142,8 @@ ArvoreAVL::Nodo* ArvoreAVL::removerRecursivo(Nodo* nodo, int chave) {
             delete temp;
         } else {
             Nodo* temp = encontrarMinimo(nodo->direita);
-            nodo->chave = temp->chave;
-            nodo->direita = removerRecursivo(nodo->direita, temp->chave);
+            nodo->dado.id_pagina = temp->dado.id_pagina;
+            nodo->direita = removerRecursivo(nodo->direita, temp->dado.id_pagina);
         }
     }
 
@@ -180,9 +180,9 @@ bool ArvoreAVL::buscar(int chave) const {
 bool ArvoreAVL::buscarRecursivo(Nodo* nodo, int chave) const {
     if (nodo == nullptr)
         return false;
-    if (nodo->chave == chave)
+    if (nodo->dado.id_pagina == chave)
         return true;
-    if (chave < nodo->chave)
+    if (chave < nodo->dado.id_pagina)
         return buscarRecursivo(nodo->esquerda, chave);
     return buscarRecursivo(nodo->direita, chave);
 }
@@ -194,12 +194,12 @@ std::string ArvoreAVL::buscar_com_caminho(int chave) const {
     
     while (atual != nullptr) {
         if (!primeiro) oss << " -> ";
-        oss << atual->chave;
+        oss << atual->dado.id_pagina;
         primeiro = false;
         
-        if (atual->chave == chave) {
+        if (atual->dado.id_pagina == chave) {
             return oss.str();
-        } else if (chave < atual->chave) {
+        } else if (chave < atual->dado.id_pagina) {
             atual = atual->esquerda;
         } else {
             atual = atual->direita;
@@ -213,12 +213,15 @@ std::string ArvoreAVL::buscar_com_caminho(int chave) const {
 
 void ArvoreAVL::gerarDotRecursivo(Nodo* nodo, std::ofstream& out) const {
     if (nodo != nullptr) {
+        out << "    " << nodo->dado.id_pagina << " [label=\"ID: " << nodo->dado.id_pagina 
+            << "\\nRel: " << nodo->dado.relevancia << "\"];\n";
+        
         if (nodo->esquerda) {
-            out << "    " << nodo->chave << " -> " << nodo->esquerda->chave << ";\n";
+            out << "    " << nodo->dado.id_pagina << " -> " << nodo->esquerda->dado.id_pagina << ";\n";
             gerarDotRecursivo(nodo->esquerda, out);
         }
         if (nodo->direita) {
-            out << "    " << nodo->chave << " -> " << nodo->direita->chave << ";\n";
+            out << "    " << nodo->dado.id_pagina << " -> " << nodo->direita->dado.id_pagina << ";\n";
             gerarDotRecursivo(nodo->direita, out);
         }
     }
@@ -232,7 +235,8 @@ void ArvoreAVL::exportar_para_dot(const std::string& filename) const {
         if (raiz == nullptr) {
             out << "    vazia [label=\"Arvore Vazia\", shape=none];\n";
         } else if (raiz->esquerda == nullptr && raiz->direita == nullptr) {
-            out << "    " << raiz->chave << ";\n";
+            out << "    " << raiz->dado.id_pagina << " [label=\"ID: " << raiz->dado.id_pagina 
+                << "\\nRel: " << raiz->dado.relevancia << "\"];\n";
         } else {
             gerarDotRecursivo(raiz, out);
         }

@@ -13,6 +13,15 @@
 #include <string>
 
 /**
+ * @struct DadoPagina
+ * @brief Armazena os dados de negócio de uma página indexada.
+ */
+struct DadoPagina {
+    int id_pagina;
+    float relevancia;
+};
+
+/**
  * @class ArvoreBalanceada
  * @brief Interface pura para permitir polimorfismo nos testes de benchmark e modos de execução.
  */
@@ -21,10 +30,11 @@ public:
     virtual ~ArvoreBalanceada() = default;
     
     /**
-     * @brief Insere uma nova chave na árvore.
-     * @param chave Valor inteiro a ser inserido.
+     * @brief Insere uma nova página na árvore.
+     * @param id_pagina ID único da página (chave de busca).
+     * @param relevancia Pontuação de relevância.
      */
-    virtual void inserir(int chave) = 0;
+    virtual void inserir(int id_pagina, float relevancia) = 0;
 
     /**
      * @brief Remove uma chave da árvore, se ela existir.

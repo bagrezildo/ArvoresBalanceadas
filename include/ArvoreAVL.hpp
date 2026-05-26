@@ -24,16 +24,17 @@ private:
      * @brief Estrutura interna que representa um nó da árvore AVL.
      */
     struct Nodo {
-        int chave;       ///< Valor armazenado no nó.
+        DadoPagina dado; ///< Estrutura com ID e relevância.
         int altura;      ///< Altura do nó na árvore.
         Nodo* esquerda;  ///< Ponteiro para o filho à esquerda.
         Nodo* direita;   ///< Ponteiro para o filho à direita.
         
         /**
          * @brief Construtor do Nodo.
-         * @param c Chave a ser armazenada.
+         * @param id_pagina ID da página.
+         * @param relevancia Pontuação de relevância.
          */
-        Nodo(int c) : chave(c), altura(1), esquerda(nullptr), direita(nullptr) {}
+        Nodo(int id, float rel) : dado{id, rel}, altura(1), esquerda(nullptr), direita(nullptr) {}
     };
 
     Nodo* raiz;
@@ -82,12 +83,13 @@ private:
     Nodo* encontrarMinimo(Nodo* n);
 
     /**
-     * @brief Insere recursivamente uma chave e balanceia a árvore.
+     * @brief Insere recursivamente uma página e balanceia a árvore.
      * @param nodo Raiz atual da subárvore.
-     * @param chave Valor a ser inserido.
+     * @param id_pagina ID da página a ser inserido.
+     * @param relevancia Relevância da página a ser inserida.
      * @return Nova raiz da subárvore após inserção e balanceamento.
      */
-    Nodo* inserirRecursivo(Nodo* nodo, int chave);
+    Nodo* inserirRecursivo(Nodo* nodo, int id_pagina, float relevancia);
 
     /**
      * @brief Remove recursivamente uma chave e balanceia a árvore.
@@ -129,7 +131,7 @@ public:
      */
     ~ArvoreAVL() override;
 
-    void inserir(int chave) override;
+    void inserir(int id_pagina, float relevancia) override;
     void remover(int chave) override;
     bool buscar(int chave) const override;
     std::string buscar_com_caminho(int chave) const override;
